@@ -72,12 +72,12 @@ class Route_Manager {
 			$populated_route = $this->create_base_route_from_group( $method, $group );
 
 			// Replace args if set.
-			foreach ( $route->get_arguments() as $key => $argument ) {
+			foreach ( $route->get_arguments() as $argument ) {
 				$populated_route->argument( $argument );
 			}
 
 			// Extends any group based authentication with a route based.
-			foreach ( $route->get_authentication() as $key => $auth_callback ) {
+			foreach ( $route->get_authentication() as $auth_callback ) {
 				$populated_route->authentication( $auth_callback );
 			}
 
