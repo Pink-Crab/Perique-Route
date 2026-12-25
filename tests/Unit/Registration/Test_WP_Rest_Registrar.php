@@ -57,7 +57,7 @@ class Test_WP_Rest_Registrar extends WP_UnitTestCase {
 				->validation( 'is_array' )
 				->required( false )
 				->description( 'Description All' )
-				->format( Argument::FORMAT_URL )
+				->format( Argument::FORMAT_URI )
 				->expected( 'tree', 'car' )
 				->default( 12 )
 				->minimum( 1 )
@@ -92,7 +92,7 @@ class Test_WP_Rest_Registrar extends WP_UnitTestCase {
 		$this->assertEquals( 'is_array', $all_args['validate_callback'] );
 		$this->assertEquals( 'is_bool', $all_args['sanitize_callback'] );
 		$this->assertEquals( 'integer', $all_args['type'] );
-		$this->assertEquals( 'url', $all_args['format'] );
+		$this->assertEquals( 'uri', $all_args['format'] );
 		$this->assertEquals( 'Description All', $all_args['description'] );
 		$this->assertFalse( $all_args['required'] );
 		$this->assertEquals( 12, $all_args['default'] );

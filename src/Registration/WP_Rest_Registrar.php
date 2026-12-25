@@ -29,7 +29,13 @@ class WP_Rest_Registrar {
 	public function create_callback( Route $route ): callable { // phpcs:ignore Generic.CodeAnalysis.UselessOverridingMethod.Found
 		return function () use ( $route ): void {
 			$model = $this->map_to_wp_rest( $route );
-			register_rest_route( $model->namespace, $model->route, $model->args );
+
+			/** @var non-falsy-string $route_namespace WP reports an empty namespace. */
+			$route_namespace = $model->namespace;
+			/** @var non-falsy-string $route_path WP reports an empty route. */
+			$route_path = $model->route;
+
+			register_rest_route( $route_namespace, $route_path, $model->args );
 		};
 	}
 
