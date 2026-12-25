@@ -89,7 +89,7 @@ $group->get('some_other_callback');
 
 ### argument
 **public function argument( Argument $argument )**
-> @param PinkCrab\Route\Route\Argument $argument  
+> @param PinkCrab\WP_Rest_Schema\Argument\Argument $argument  
 > @return \PinkCrab\Route\Route\Route_Group
 
 Like with individual routes, you can apply arguments to entire group of endpoints. Applying them to the group, reduces the need to define then for each method. While also allowing you to overrule them on a per method basis.
